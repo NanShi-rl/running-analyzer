@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Running Year in Review</title>
+<style>
+:root{--bg:#0b1020;--card:#151c33;--line:#26304f;--text:#eef1fb;--mut:#8f9bbd;--acc:#ff7a45;--acc2:#ffb14a;--ok:#4cd7a0;--pur:#a98bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;padding:16px}
+main{max-width:980px;margin:0 auto;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{--a:var(--acc);background:linear-gradient(160deg,color-mix(in srgb,var(--a) 16%,var(--card)),var(--card) 65%);border:1px solid var(--line);border-top:3px solid var(--a);border-radius:14px;padding:14px 16px}
+.c-orange{--a:#ff7a45}.c-green{--a:#4cd7a0}.c-blue{--a:#5aa9ff}.c-pink{--a:#ff6fa5}.c-violet{--a:#b79bff}.c-cyan{--a:#35d0e0}.c-gold{--a:#ffc24a}.c-lime{--a:#b6e35a}
+h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--a);margin-bottom:8px}
+.lbl{color:var(--mut);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
+.val{font-size:1.5rem;font-weight:700;line-height:1.2;margin-top:2px;color:var(--a)}
+.sub{color:var(--mut);font-size:.75rem;margin-top:1px}
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-size:.72rem;font-weight:600}
+.big{font-size:4.2rem;font-weight:800;line-height:1.05;margin-top:4px;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.unit{color:var(--mut);font-size:.95rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats .card{display:flex;flex-direction:column;justify-content:center}
+.clock{display:flex;align-items:center;gap:14px}
+.clock svg{width:225px;flex:none}
+.legend{display:grid;gap:8px;font-size:.8rem;min-width:0}
+.legend .k{color:var(--mut);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
+.legend b{font-size:.95rem}
+.dotk{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.shares{display:flex;gap:6px;flex-wrap:wrap}
+.shares>span{background:#0f1529;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:.72rem;color:var(--mut)}
+.shares b{color:var(--text);font-size:.72rem}
+svg{display:block}
+svg .face{fill:#0b1226;stroke:var(--a);stroke-width:4}
+svg .tk{stroke:var(--mut);stroke-width:1.5}
+svg .tk.major{stroke:var(--text);stroke-width:3}
+svg .cb{fill:var(--a);opacity:.5}
+svg .cb.zero{fill:var(--line);opacity:1}
+svg .cb.peak{fill:var(--acc);opacity:1}
+svg .ax{fill:var(--mut);font-size:9px}
+.clock svg .ax{font-size:14px}
+.clock svg .ax.big{fill:var(--text);font-size:18px;font-weight:700}
+svg .hand{stroke:var(--text);stroke-width:5;stroke-linecap:round}
+svg .hub{fill:var(--acc);stroke:var(--text);stroke-width:2}
+svg .mk.e{fill:var(--ok)}
+svg .mk.l{fill:var(--pur)}
+svg .mkt{fill:#0b1020;font-size:13px;font-weight:700}
+.pace svg{width:100%;height:auto}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .pt{fill:var(--text);font-size:10px;font-weight:600}
+svg .line{fill:none;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round}
+svg .area{fill:var(--a);fill-opacity:.14}
+svg .dot{fill:var(--bg);stroke:var(--a);stroke-width:2.5}
+.note{margin-top:4px;color:var(--mut);font-size:.75rem}
+.note b{color:var(--text)}
+.row.bot{grid-template-columns:2.2fr 1fr}
+.pbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini{background:rgba(8,12,26,.55);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.goal{display:flex;gap:12px;align-items:center}
+.goal .g{flex:1;text-align:center}
+.goal .gk{font-size:2rem;font-weight:800;line-height:1.1;color:var(--a)}
+.goal .mini{flex:1}
+.top{display:flex;justify-content:flex-end;margin-bottom:-4px}
+.lang{display:flex}
+.lang button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:2px 12px;font:inherit;font-size:.72rem;cursor:pointer}
+.lang button:first-child{border-radius:8px 0 0 8px}
+.lang button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.lang button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0b1020;font-weight:700}
+.l-zh{display:none}
+body.lang-zh .l-en{display:none}
+body.lang-zh .l-zh{display:revert}
+@media (max-width:720px){.row,.row.bot{grid-template-columns:1fr}.clock{flex-direction:column}.pbs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<div class="top"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="zh" aria-pressed="false">CN</button></div></div>
+
+<div class="row">
+  <div class="card hero c-orange">
+    <div class="eyebrow"><span class="l-en">2026 Year in Review</span><span class="l-zh">2026 年度跑步回顾</span></div>
+    <div class="big">993.7</div>
+    <div class="unit"><span class="l-en">kilometers run</span><span class="l-zh">公里 · 累计跑量</span></div>
+  </div>
+  <div class="stats">
+    <div class="card c-green"><div class="lbl"><span class="l-en">Days ran</span><span class="l-zh">跑步天数</span></div><div class="val">104</div><div class="sub"><span class="l-en">May 1, 2026 &ndash; Dec 28, 2026</span><span class="l-zh">2026年5月1日 &ndash; 2026年12月28日</span></div></div>
+    <div class="card c-blue"><div class="lbl"><span class="l-en">Runs</span><span class="l-zh">跑步次数</span></div><div class="val">108</div><div class="sub"><span class="l-en">89 outdoor &middot; 19 indoor</span><span class="l-zh">89 次户外 &middot; 19 次室内</span></div></div>
+    <div class="card c-pink"><div class="lbl"><span class="l-en">Total time</span><span class="l-zh">总时长</span></div><div class="val"><span class="l-en">112h 29m</span><span class="l-zh">112小时29分</span></div><div class="sub"><span class="l-en">avg 1h 02m per run</span><span class="l-zh">平均每次 1小时02分</span></div></div>
+    <div class="card c-violet"><div class="lbl"><span class="l-en">Average pace</span><span class="l-zh">平均配速</span></div><div class="val">6:48</div><div class="sub"><span class="l-en">min/km</span><span class="l-zh">分钟/公里</span></div></div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card c-cyan">
+    <h2><span class="l-en">When you run</span><span class="l-zh">跑步时段</span></h2>
+    <div class="clock">
+      <svg viewBox="0 0 330 330" role="img" aria-label="Run start time distribution on a 24-hour clock"><circle cx="165" cy="165" r="150" class="face"/><line x1="165.0" y1="33.0" x2="165.0" y2="18.0" class="tk major"/><line x1="201.5" y1="28.8" x2="203.0" y2="23.0" class="tk"/><line x1="235.5" y1="42.9" x2="238.5" y2="37.7" class="tk"/><line x1="264.7" y1="65.3" x2="268.9" y2="61.1" class="tk"/><line x1="287.1" y1="94.5" x2="292.3" y2="91.5" class="tk"/><line x1="301.2" y1="128.5" x2="307.0" y2="127.0" class="tk"/><line x1="297.0" y1="165.0" x2="312.0" y2="165.0" class="tk major"/><line x1="301.2" y1="201.5" x2="307.0" y2="203.0" class="tk"/><line x1="287.1" y1="235.5" x2="292.3" y2="238.5" class="tk"/><line x1="264.7" y1="264.7" x2="268.9" y2="268.9" class="tk"/><line x1="235.5" y1="287.1" x2="238.5" y2="292.3" class="tk"/><line x1="201.5" y1="301.2" x2="203.0" y2="307.0" class="tk"/><line x1="165.0" y1="297.0" x2="165.0" y2="312.0" class="tk major"/><line x1="128.5" y1="301.2" x2="127.0" y2="307.0" class="tk"/><line x1="94.5" y1="287.1" x2="91.5" y2="292.3" class="tk"/><line x1="65.3" y1="264.7" x2="61.1" y2="268.9" class="tk"/><line x1="42.9" y1="235.5" x2="37.7" y2="238.5" class="tk"/><line x1="28.8" y1="201.5" x2="23.0" y2="203.0" class="tk"/><line x1="33.0" y1="165.0" x2="18.0" y2="165.0" class="tk major"/><line x1="28.8" y1="128.5" x2="23.0" y2="127.0" class="tk"/><line x1="42.9" y1="94.5" x2="37.7" y2="91.5" class="tk"/><line x1="65.3" y1="65.3" x2="61.1" y2="61.1" class="tk"/><line x1="94.5" y1="42.9" x2="91.5" y2="37.7" class="tk"/><line x1="128.5" y1="28.8" x2="127.0" y2="23.0" class="tk"/><path d="M 165.5 131.0 L 165.5 129.0 A 36.0 36.0 0 0 1 173.8 130.1 L 173.3 132.0 A 34 34 0 0 0 165.5 131.0 Z" class="cb zero"/><path d="M 174.3 132.3 L 174.8 130.4 A 36.0 36.0 0 0 1 182.6 133.6 L 181.6 135.3 A 34 34 0 0 0 174.3 132.3 Z" class="cb zero"/><path d="M 182.4 135.8 L 183.4 134.1 A 36.0 36.0 0 0 1 190.1 139.2 L 188.7 140.6 A 34 34 0 0 0 182.4 135.8 Z" class="cb zero"/><path d="M 189.4 141.3 L 190.8 139.9 A 36.0 36.0 0 0 1 195.9 146.6 L 194.2 147.6 A 34 34 0 0 0 189.4 141.3 Z" class="cb zero"/><path d="M 194.7 148.4 L 196.4 147.4 A 36.0 36.0 0 0 1 199.6 155.2 L 197.7 155.7 A 34 34 0 0 0 194.7 148.4 Z" class="cb zero"/><path d="M 198.0 156.7 L 199.9 156.2 A 36.0 36.0 0 0 1 201.0 164.5 L 199.0 164.5 A 34 34 0 0 0 198.0 156.7 Z" class="cb zero"/><path d="M 199.0 165.5 L 213.4 165.7 A 48.4 48.4 0 0 1 211.9 176.9 L 198.0 173.3 A 34 34 0 0 0 199.0 165.5 Z" class="cb"/><path d="M 197.7 174.3 L 213.5 178.7 A 50.5 50.5 0 0 1 209.0 189.6 L 194.7 181.6 A 34 34 0 0 0 197.7 174.3 Z" class="cb"/><path d="M 194.2 182.4 L 199.5 185.5 A 40.1 40.1 0 0 1 193.8 193.0 L 189.4 188.7 A 34 34 0 0 0 194.2 182.4 Z" class="cb"/><path d="M 188.7 189.4 L 193.0 193.8 A 40.1 40.1 0 0 1 185.5 199.5 L 182.4 194.2 A 34 34 0 0 0 188.7 189.4 Z" class="cb"/><path d="M 181.6 194.7 L 186.6 203.6 A 44.3 44.3 0 0 1 177.1 207.6 L 174.3 197.7 A 34 34 0 0 0 181.6 194.7 Z" class="cb"/><path d="M 173.3 198.0 L 173.8 199.9 A 36.0 36.0 0 0 1 165.5 201.0 L 165.5 199.0 A 34 34 0 0 0 173.3 198.0 Z" class="cb zero"/><path d="M 164.5 199.0 L 164.5 201.0 A 36.0 36.0 0 0 1 156.2 199.9 L 156.7 198.0 A 34 34 0 0 0 164.5 199.0 Z" class="cb zero"/><path d="M 155.7 197.7 L 155.2 199.6 A 36.0 36.0 0 0 1 147.4 196.4 L 148.4 194.7 A 34 34 0 0 0 155.7 197.7 Z" class="cb zero"/><path d="M 147.6 194.2 L 145.5 197.7 A 38.1 38.1 0 0 1 138.5 192.3 L 141.3 189.4 A 34 34 0 0 0 147.6 194.2 Z" class="cb"/><path d="M 140.6 188.7 L 139.2 190.1 A 36.0 36.0 0 0 1 134.1 183.4 L 135.8 182.4 A 34 34 0 0 0 140.6 188.7 Z" class="cb zero"/><path d="M 135.3 181.6 L 133.6 182.6 A 36.0 36.0 0 0 1 130.4 174.8 L 132.3 174.3 A 34 34 0 0 0 135.3 181.6 Z" class="cb zero"/><path d="M 132.0 173.3 L 128.1 174.3 A 38.1 38.1 0 0 1 126.9 165.5 L 131.0 165.5 A 34 34 0 0 0 132.0 173.3 Z" class="cb"/><path d="M 131.0 164.5 L 120.7 164.4 A 44.3 44.3 0 0 1 122.1 154.1 L 132.0 156.7 A 34 34 0 0 0 131.0 164.5 Z" class="cb"/><path d="M 132.3 155.7 L 100.6 146.8 A 67.0 67.0 0 0 1 106.5 132.3 L 135.3 148.4 A 34 34 0 0 0 132.3 155.7 Z" class="cb"/><path d="M 135.8 147.6 L 91.5 121.2 A 85.5 85.5 0 0 1 103.7 105.4 L 140.6 141.3 A 34 34 0 0 0 135.8 147.6 Z" class="cb"/><path d="M 141.3 140.6 L 95.3 93.3 A 100.0 100.0 0 0 1 113.8 79.1 L 147.6 135.8 A 34 34 0 0 0 141.3 140.6 Z" class="cb peak"/><path d="M 148.4 135.3 L 138.4 117.4 A 54.6 54.6 0 0 1 150.1 112.5 L 155.7 132.3 A 34 34 0 0 0 148.4 135.3 Z" class="cb"/><path d="M 156.7 132.0 L 155.2 126.1 A 40.1 40.1 0 0 1 164.4 124.9 L 164.5 131.0 A 34 34 0 0 0 156.7 132.0 Z" class="cb"/><text x="165.0" y="50.0" class="ax big" text-anchor="middle">00</text><text x="249.9" y="85.1" class="ax" text-anchor="middle">03</text><text x="285.0" y="170.0" class="ax big" text-anchor="middle">06</text><text x="249.9" y="254.9" class="ax" text-anchor="middle">09</text><text x="165.0" y="290.0" class="ax big" text-anchor="middle">12</text><text x="80.1" y="254.9" class="ax" text-anchor="middle">15</text><text x="45.0" y="170.0" class="ax big" text-anchor="middle">18</text><text x="80.1" y="85.1" class="ax" text-anchor="middle">21</text><circle cx="313.5" cy="185.9" r="11" class="mk e"/><text x="313.5" y="190.4" class="mkt" text-anchor="middle">E</text><circle cx="139.0" cy="17.3" r="11" class="mk l"/><text x="139.0" y="21.8" class="mkt" text-anchor="middle">L</text><line x1="165" y1="165" x2="148.0" y2="142.8" class="hand"/><circle cx="165" cy="165" r="6" class="hub"/></svg>
+      <div class="legend">
+        <div><div class="k"><span class="dotk" style="background:var(--ok)"></span><span class="l-en">Earliest start</span><span class="l-zh">最早开跑</span></div><b><span class="l-en">06:32 &middot; Aug 4</span><span class="l-zh">06:32 &middot; 8月4日</span></b></div>
+        <div><div class="k"><span class="dotk" style="background:var(--pur)"></span><span class="l-en">Latest start</span><span class="l-zh">最晚开跑</span></div><b><span class="l-en">23:20 &middot; Jun 17</span><span class="l-zh">23:20 &middot; 6月17日</span></b></div>
+        <div><div class="k"><span class="dotk" style="background:var(--acc)"></span><span class="l-en">Peak hour</span><span class="l-zh">高峰时段</span></div><b>21:00</b></div>
+        <div class="shares"><span><b>19%</b> <span class="l-en">morning</span><span class="l-zh">早晨</span></span><span><b>2%</b> <span class="l-en">afternoon</span><span class="l-zh">下午</span></span><span><b>79%</b> <span class="l-en">evening</span><span class="l-zh">晚上</span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card pace c-orange">
+    <h2><span class="l-en">Average pace per month (min/km)</span><span class="l-zh">每月平均配速(分钟/公里)</span></h2>
+    <svg viewBox="0 0 460 175" role="img" aria-label="Average pace by month"><line x1="36" x2="448" y1="20.0" y2="20.0" class="grid"/><text x="30" y="23.5" class="ax" text-anchor="end">6:00</text><line x1="36" x2="448" y1="46.6" y2="46.6" class="grid"/><text x="30" y="50.1" class="ax" text-anchor="end">7:00</text><line x1="36" x2="448" y1="73.2" y2="73.2" class="grid"/><text x="30" y="76.7" class="ax" text-anchor="end">8:00</text><line x1="36" x2="448" y1="99.8" y2="99.8" class="grid"/><text x="30" y="103.3" class="ax" text-anchor="end">9:00</text><line x1="36" x2="448" y1="126.4" y2="126.4" class="grid"/><text x="30" y="129.9" class="ax" text-anchor="end">10:00</text><line x1="36" x2="448" y1="153.0" y2="153.0" class="grid"/><text x="30" y="156.5" class="ax" text-anchor="end">11:00</text><polygon points="36.0,153 36.0,149.3 94.9,52.8 153.7,48.2 212.6,42.2 271.4,40.9 330.3,34.9 389.1,25.5 448.0,30.0 448.0,153" class="area"/><polyline points="36.0,149.3 94.9,52.8 153.7,48.2 212.6,42.2 271.4,40.9 330.3,34.9 389.1,25.5 448.0,30.0" class="line"/><circle cx="36.0" cy="149.3" r="3.5" class="dot"/><text x="46.0" y="141.3" class="pt" text-anchor="middle">10:52</text><text x="36.0" y="169" class="ax l-en" text-anchor="middle">May</text><text x="36.0" y="169" class="ax l-zh" text-anchor="middle">5月</text><circle cx="94.9" cy="52.8" r="3.5" class="dot"/><text x="94.9" y="44.8" class="pt" text-anchor="middle">7:14</text><text x="94.9" y="169" class="ax l-en" text-anchor="middle">Jun</text><text x="94.9" y="169" class="ax l-zh" text-anchor="middle">6月</text><circle cx="153.7" cy="48.2" r="3.5" class="dot"/><text x="153.7" y="40.2" class="pt" text-anchor="middle">7:04</text><text x="153.7" y="169" class="ax l-en" text-anchor="middle">Jul</text><text x="153.7" y="169" class="ax l-zh" text-anchor="middle">7月</text><circle cx="212.6" cy="42.2" r="3.5" class="dot"/><text x="212.6" y="34.2" class="pt" text-anchor="middle">6:50</text><text x="212.6" y="169" class="ax l-en" text-anchor="middle">Aug</text><text x="212.6" y="169" class="ax l-zh" text-anchor="middle">8月</text><circle cx="271.4" cy="40.9" r="3.5" class="dot"/><text x="271.4" y="32.9" class="pt" text-anchor="middle">6:47</text><text x="271.4" y="169" class="ax l-en" text-anchor="middle">Sep</text><text x="271.4" y="169" class="ax l-zh" text-anchor="middle">9月</text><circle cx="330.3" cy="34.9" r="3.5" class="dot"/><text x="330.3" y="26.9" class="pt" text-anchor="middle">6:34</text><text x="330.3" y="169" class="ax l-en" text-anchor="middle">Oct</text><text x="330.3" y="169" class="ax l-zh" text-anchor="middle">10月</text><circle cx="389.1" cy="25.5" r="3.5" class="dot"/><text x="389.1" y="17.5" class="pt" text-anchor="middle">6:13</text><text x="389.1" y="169" class="ax l-en" text-anchor="middle">Nov</text><text x="389.1" y="169" class="ax l-zh" text-anchor="middle">11月</text><circle cx="448.0" cy="30.0" r="3.5" class="dot"/><text x="448.0" y="22.0" class="pt" text-anchor="middle">6:22</text><text x="448.0" y="169" class="ax l-en" text-anchor="middle">Dec</text><text x="448.0" y="169" class="ax l-zh" text-anchor="middle">12月</text></svg>
+    <p class="note"><span class="l-en"><b>10:52</b> in May &rarr; <b>6:22</b> in December. Best month: November at <b>6:13</b>.</span><span class="l-zh">5月 <b>10:52</b> &rarr; 12月 <b>6:22</b>。最佳月份:11月,<b>6:13</b>。</span></p>
+  </div>
+</div>
+
+<div class="row bot">
+  <div class="card c-gold">
+    <h2><span class="l-en">Personal bests</span><span class="l-zh">个人最佳</span></h2>
+    <div class="pbs">
+<div class="mini"><div class="lbl"><span class="l-en">Fastest 5K</span><span class="l-zh">最快 5K</span></div><div class="val">26:13</div><div class="sub"><span class="l-en">5:15/km &middot; Dec 22</span><span class="l-zh">5:15/公里 &middot; 12月22日</span></div></div>
+<div class="mini"><div class="lbl"><span class="l-en">Fastest 10K</span><span class="l-zh">最快 10K</span></div><div class="val">54:03</div><div class="sub"><span class="l-en">5:24/km &middot; Dec 22</span><span class="l-zh">5:24/公里 &middot; 12月22日</span></div></div>
+<div class="mini"><div class="lbl"><span class="l-en">Longest distance</span><span class="l-zh">最远距离</span></div><div class="val"><span class="l-en">21.10 km</span><span class="l-zh">21.10 公里</span></div><div class="sub"><span class="l-en">2:23:41 &middot; Dec 28</span><span class="l-zh">2:23:41 &middot; 12月28日</span></div></div>
+    </div>
+  </div>
+  <div class="card c-lime">
+    <h2><span class="l-en">2027 goal</span><span class="l-zh">2027 年目标</span></h2>
+    <div class="goal">
+      <div class="g"><div class="gk">1,500</div><div class="sub"><span class="l-en">kilometers</span><span class="l-zh">公里</span></div></div>
+      <div class="mini"><div class="lbl"><span class="l-en">Per month</span><span class="l-zh">每月</span></div><div class="val"><span class="l-en">125 km</span><span class="l-zh">125 公里</span></div><div class="sub"><span class="l-en">vs 124 in 2026</span><span class="l-zh">2026 年为 124</span></div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.lang button');
+  function setLang(l){
+    document.body.classList.toggle('lang-zh', l === 'zh');
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === l); });
+  }
+  btns.forEach(function(b){ b.onclick = function(){ setLang(b.dataset.l); }; });
+})();
+</script>
+</body>
+</html>
