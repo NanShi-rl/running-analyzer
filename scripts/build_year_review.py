@@ -204,21 +204,34 @@ def pace_chart(runs):
         sec[k] += r["sec"]
     months = sorted(km)
     paces = [sec[m] / km[m] for m in months]
-    W, H, L, R, T, B = 460, 175, 36, 12, 20, 22
+    W, H, L, R, T, B = 460, 175, 36, 34, 20, 22
     lo = int(min(paces) // 60) * 60
     hi = (int(max(paces) // 60) + 1) * 60
-    X = lambda i: L + (W - L - R) * (i / max(len(months) - 1, 1))
+    X = lambda i: L + 16 + (W - L - R - 32) * (i / max(len(months) - 1, 1))  # inset so edge bars stay clear of the axes
     Y = lambda p: T + (H - T - B) * ((p - lo) / (hi - lo))  # faster (lower) is higher on screen
-    svg = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Average pace by month">']
+    # right axis: distance in km; scaled so the tallest month fills about 55% of the plot
+    km_max = int(math.ceil(max(km.values()) / 0.55 / 100.0)) * 100
+    KY = lambda v: (H - B) - (H - T - B) * v / km_max
+    svg = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Average pace and distance by month">']
     for s in range(lo, hi + 1, 60):
         svg.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(s):.1f}" y2="{Y(s):.1f}" class="grid"/>')
         svg.append(f'<text x="{L - 6}" y="{Y(s) + 3.5:.1f}" class="ax" text-anchor="end">{s // 60}:00</text>')
+    for v in range(0, km_max + 1, km_max // 4):
+        svg.append(f'<line x1="{W - R}" x2="{W - R + 4}" y1="{KY(v):.1f}" y2="{KY(v):.1f}" class="kt"/>')
+        svg.append(f'<text x="{W - R + 7}" y="{KY(v) + 3.5:.1f}" class="ax km" text-anchor="start">{v}</text>')
+    svg.append(f'<text x="{W - R + 7}" y="{T - 9}" class="ax km" text-anchor="start">km</text>')
+    for i, m in enumerate(months):
+        top = KY(km[m])
+        svg.append(f'<rect x="{X(i) - 11:.1f}" y="{top:.1f}" width="22" height="{H - B - top:.1f}" rx="2" class="bar"/>')
+        # May's bar is tiny and the pace dot sits on it, so its number goes beside the bar
+        kx, ky, kanc = (X(i) + 13, H - B - 2, "start") if i == 0 else (X(i), top - 3, "middle")
+        svg.append(f'<text x="{kx:.1f}" y="{ky:.1f}" class="ax km" text-anchor="{kanc}">{km[m]:.0f}</text>')
     pts = " ".join(f"{X(i):.1f},{Y(p):.1f}" for i, p in enumerate(paces))
-    svg.append(f'<polygon points="{X(0):.1f},{H - B} {pts} {X(len(months) - 1):.1f},{H - B}" class="area"/>')
     svg.append(f'<polyline points="{pts}" class="line"/>')
     for i, (m, p) in enumerate(zip(months, paces)):
         svg.append(f'<circle cx="{X(i):.1f}" cy="{Y(p):.1f}" r="3.5" class="dot"/>')
-        svg.append(f'<text x="{X(i) + (10 if i == 0 else 0):.1f}" y="{Y(p) - 8:.1f}" class="pt" text-anchor="middle">{fmt_pace(p)}</text>')
+        lx, ly, anc = (X(i) + 9, Y(p) - 6, "start") if i == 0 else (X(i), Y(p) - 8, "middle")
+        svg.append(f'<text x="{lx:.1f}" y="{ly:.1f}" class="pt" text-anchor="{anc}">{fmt_pace(p)}</text>')
         svg.append(f'<text x="{X(i):.1f}" y="{H - 6}" class="ax l-en" text-anchor="middle">{dt.date(m[0], m[1], 1):%b}</text>')
         svg.append(f'<text x="{X(i):.1f}" y="{H - 6}" class="ax l-zh" text-anchor="middle">{m[1]}月</text>')
     svg.append("</svg>")
@@ -277,7 +290,9 @@ svg .mkt{fill:#0b1020;font-size:13px;font-weight:700}
 svg .grid{stroke:var(--line);stroke-width:1}
 svg .pt{fill:var(--text);font-size:10px;font-weight:600}
 svg .line{fill:none;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round}
-svg .area{fill:var(--a);fill-opacity:.14}
+svg .bar{fill:#5aa9ff;fill-opacity:.38}
+svg .ax.km{fill:#7db8ff;font-weight:600}
+svg .kt{stroke:#7db8ff;stroke-width:1}
 svg .dot{fill:var(--bg);stroke:var(--a);stroke-width:2.5}
 .note{margin-top:4px;color:var(--mut);font-size:.75rem}
 .note b{color:var(--text)}
@@ -333,7 +348,7 @@ body.lang-zh .l-zh{display:revert}
     </div>
   </div>
   <div class="card pace c-orange">
-    <h2>[[Average pace per month (min/km)||每月平均配速(分钟/公里)]]</h2>
+    <h2>[[Pace (min/km) and distance (km) by month||每月配速(分钟/公里)与跑量(公里)]]</h2>
     {{PACE_SVG}}
     <p class="note">[[<b>{{FIRST_PACE}}</b> in {{FIRST_MONTH}} &rarr; <b>{{LAST_PACE}}</b> in {{LAST_MONTH}}. Best month: {{BEST_MONTH}} at <b>{{BEST_PACE}}</b>.||{{FIRST_MONTH_ZH}} <b>{{FIRST_PACE}}</b> &rarr; {{LAST_MONTH_ZH}} <b>{{LAST_PACE}}</b>。最佳月份:{{BEST_MONTH_ZH}},<b>{{BEST_PACE}}</b>。]]</p>
   </div>
